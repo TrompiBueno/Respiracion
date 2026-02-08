@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Contador de Respiraciones</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        button {
+            font-size: 20px;
+            padding: 15px 30px;
+            cursor: pointer;
+        }
+
+        #contador {
+            font-size: 30px;
+            margin: 20px 0;
+        }
+
+        #tiempo {
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+
+        #reiniciar {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 16px;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Respiraciones en 60 segundos</h1>
+
+    <div id="tiempo">Tiempo: 60 s</div>
+    <div id="contador">Respiraciones: 0</div>
+
+    <button id="respirar">Respirar</button>
+
+    <button id="reiniciar">Reiniciar</button>
+
+    <script>
+        let respiraciones = 0;
+        let tiempo = 60;
+        let temporizador = null;
+        let activo = false;
+
+        const contador = document.getElementById("contador");
+        const tiempoTexto = document.getElementById("tiempo");
+        const respirarBtn = document.getElementById("respirar");
+        const reiniciarBtn = document.getElementById("reiniciar");
+
+        respirarBtn.addEventListener("click", () => {
+            if (!activo) {
+                activo = true;
+                temporizador = setInterval(() => {
+                    tiempo--;
+                    tiempoTexto.textContent = `Tiempo: ${tiempo} s`;
+
+                    if (tiempo === 0) {
+                        clearInterval(temporizador);
+                        activo = false;
+                    }
+                }, 1000);
+            }
+
+            if (tiempo > 0) {
+                respiraciones++;
+                contador.textContent = `Respiraciones: ${respiraciones}`;
+            }
+        });
+
+        reiniciarBtn.addEventListener("click", () => {
+            clearInterval(temporizador);
+            respiraciones = 0;
+            tiempo = 60;
+            activo = false;
+
+            contador.textContent = "Respiraciones: 0";
+            tiempoTexto.textContent = "Tiempo: 60 s";
+        });
+    </script>
+
+</body>
+</html>
